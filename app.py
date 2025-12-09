@@ -5,6 +5,20 @@ import os
 import config
 from config import Config
 
+
+# 전체 페이지 스크롤 강제 허용
+st.markdown("""
+<style>
+html, body, [data-testid="stAppViewContainer"] {
+    height: auto !important;
+    overflow-y: auto !important;
+}
+[data-testid="stAppViewContainer"]::after {
+    content: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 # 페이지 설정
 st.set_page_config(
     page_title="Jetson Orin Nano Gemini 챗봇",
